@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ title }} | Grand Northern Hollow Hotel</title>
+<meta name="description" content="Grand Northern Hollow Hotel — un rifugio senza tempo ai margini di Salvation, West Virginia. Dal 1893.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/css/hollow.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="name">Grand Northern Hollow</span>
+        <span class="sub">Est. 1893 &middot; Salvation, WV</span>
+      </a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="/soggiorno/" {% if page.url == '/soggiorno/' %}class="active"{% endif %}>Soggiorno</a></li>
+          <li><a href="/ristorazione/" {% if page.url == '/ristorazione/' %}class="active"{% endif %}>Ristorazione</a></li>
+          <li><a href="/benessere/" {% if page.url == '/benessere/' %}class="active"{% endif %}>Benessere &amp; Natura</a></li>
+          <li><a href="/concierge/" {% if page.url == '/concierge/' %}class="active"{% endif %}>Concierge</a></li>
+          <li><a href="/eventi/" {% if page.url == '/eventi/' %}class="active"{% endif %}>Eventi</a></li>
+          <li><a href="/storia/" {% if page.url == '/storia/' %}class="active"{% endif %}>La nostra storia</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </nav>
+      <div class="nav-side">
+        <a class="btn-outline" href="/soggiorno/#richiesta"><i class="fa-regular fa-calendar"></i> Prenota</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="name">Grand Northern Hollow</div>
+          <p>Una tenuta storica ai margini di Salvation, West Virginia, dove il silenzio è d'oro e la discrezione è una promessa. Dal 1893.</p>
+        </div>
+        <div class="footer-col">
+          <h5>La Tenuta</h5>
+          <ul>
+            <li><a href="/soggiorno/">Soggiorno</a></li>
+            <li><a href="/ristorazione/">Ristorazione</a></li>
+            <li><a href="/benessere/">Benessere &amp; Natura</a></li>
+            <li><a href="/eventi/">Eventi &amp; Ritiri</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Informazioni</h5>
+          <ul>
+            <li><a href="/concierge/">Concierge &amp; Esperienze</a></li>
+            <li><a href="/informazioni/">Informazioni &amp; Policy</a></li>
+            <li><a href="/soggiorno/#richiesta">Ala Ovest</a></li>
+            <li><a href="/onyx/">Onyx Lounge</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contatti</h5>
+          <ul>
+            <li>reception@grandnorthernhollow.com</li>
+            <li>+1 (304) 555&ndash;0119</li>
+            <li>Reception attiva 24 ore</li>
+            <li><a href="/lavora-con-noi/">Lavora con noi</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="sky-widget" id="skyWidget">
+      <span><i class="fa-solid fa-sun"></i> Alba <b id="sunriseTime">...</b></span>
+      <span><i class="fa-solid fa-cloud-moon"></i> Tramonto <b id="sunsetTime">...</b></span>
+      <span><i class="fa-regular fa-moon"></i> <b id="moonPhase">...</b></span>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap footer-bottom-inner">
+        <span>&copy; 2026 Grand Northern Hollow Hotel. Tutti i diritti riservati.</span>
+        <a class="footer-seal" href="/onyx/" aria-label="" tabindex="-1"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/hollow.js" defer></script>
+</body>
+</html>
