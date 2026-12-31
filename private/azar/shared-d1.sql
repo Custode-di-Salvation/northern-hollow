@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS azar_shared(
+ id TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT NOT NULL CHECK(json_valid(data))
+);
+CREATE TABLE IF NOT EXISTS azar_credits(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, owner INTEGER NOT NULL, seat INTEGER NOT NULL,
+ amount INTEGER NOT NULL CHECK(amount>0), reason TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS azar_credits_owner ON azar_credits(owner,id);

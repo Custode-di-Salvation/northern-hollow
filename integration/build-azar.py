@@ -2,7 +2,7 @@ from pathlib import Path
 import base64,re,shutil
 h=Path(__file__).resolve().parents[1]
 a=h/'private/azar'
-for f in ['wallet-d1.mjs','wallet-d1.sql','games.js']:
+for f in ['wallet-d1.mjs','wallet-d1.sql','games.js','poker.js','salon.js','shared-d1.mjs','shared-d1.sql']:
  shutil.copy(a/f,f)
 def data(f,m):
  return 'data:'+m+';base64,'+base64.b64encode(f.read_bytes()).decode()

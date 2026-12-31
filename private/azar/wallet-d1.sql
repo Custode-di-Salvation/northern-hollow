@@ -27,3 +27,11 @@ CREATE TRIGGER IF NOT EXISTS azar_change AFTER INSERT ON azar_log BEGIN
  SELECT 1 FROM journal j JOIN wallets w ON w.id=j.owner WHERE j.ref='azar-d1-'||new.owner||'-'||new.rev AND j.after_balance=w.balance AND j.delta=new.cents)
  THEN RAISE(ABORT,'azar journal') END;
 END;
+CREATE TABLE IF NOT EXISTS azar_shared(
+ id TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT NOT NULL CHECK(json_valid(data))
+);
+CREATE TABLE IF NOT EXISTS azar_credits(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, owner INTEGER NOT NULL, seat INTEGER NOT NULL,
+ amount INTEGER NOT NULL CHECK(amount>0), reason TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS azar_credits_owner ON azar_credits(owner,id);

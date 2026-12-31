@@ -15,6 +15,7 @@
       <a href="/members/azar/">← <span>El Azar</span></a
       ><a href="/" class="brand"
         >Grand Northern Hollow<small>Private Members’ Portal</small></a
+      ><button id="sound" aria-pressed="false">Audio off</button
       ><button id="refresh" aria-label="Aggiorna saldo">
         ↻ <span>Aggiorna saldo</span>
       </button>
@@ -26,7 +27,12 @@
           <button data-tab="cash" aria-current="page">Cassa</button
           ><button data-tab="roulette">Roulette</button
           ><button data-tab="blackjack">Blackjack</button
-          ><button data-tab="history">Movimenti</button>
+          ><button data-tab="baccarat">Baccarat</button>
+          <button data-tab="three">Three Card Poker</button>
+          <button data-tab="sic">Sic Bo</button>
+          <button data-tab="slot">Slot</button>
+          <button data-tab="poker">Texas Hold’em</button>
+          <button data-tab="history">Movimenti</button>
         </nav>
       </div>
       <div class="summary">
@@ -153,7 +159,7 @@
           </div>
           <p class="advice">
             Scegliete una fiche e puntate su una o più caselle. Confermate con
-            «Gira».
+            "Gira".
           </p>
           <details class="guide">
             <summary>
@@ -190,14 +196,14 @@
                   <li>
                     <strong>Controllate la puntata</strong>
                     <p>
-                      «Annulla» toglie l’ultima fiche. «Pulisci» le ritira
-                      tutte. «Ripeti» ripristina le puntate del giro precedente.
+                      "Annulla" toglie l’ultima fiche. "Pulisci" le ritira
+                      tutte. "Ripeti" ripristina le puntate del giro precedente.
                     </p>
                   </li>
                   <li>
                     <strong>Avviate la ruota</strong>
                     <p>
-                      «Gira» conferma tutte le puntate e scala le fiches dal
+                      "Gira" conferma tutte le puntate e scala le fiches dal
                       saldo. Ogni casella vincente viene pagata separatamente.
                     </p>
                   </li>
@@ -313,7 +319,7 @@
                   <li>
                     <strong>Carta o Stai</strong>
                     <p>
-                      «Carta» aggiunge una carta alla vostra mano. «Stai»
+                      "Carta" aggiunge una carta alla vostra mano. "Stai"
                       conserva il punteggio e passa il turno al banco. A 21 il
                       turno termina automaticamente.
                     </p>
@@ -380,6 +386,11 @@
             </p>
           </details>
         </section>
+        <section class="page extra" hidden id="baccarat"></section>
+        <section class="page extra" hidden id="three"></section>
+        <section class="page extra" hidden id="sic"></section>
+        <section class="page extra" hidden id="slot"></section>
+        <section class="page extra" hidden id="poker"></section>
         <section id="history" class="page" hidden>
           <div class="sectionTitle">
             <h2>Movimenti</h2>
