@@ -636,8 +636,8 @@ function blackjack() {
     guest().chips < h.stake ||
     h.stake * 2 > state.limit;
   $("bjAdvice").textContent = live
-    ? "Scegliete Carta, Stai o Raddoppia. Il banco sta a 17."
-    : "Toccate le fiches per comporre la puntata, poi scegliete Distribuisci.";
+    ? "«Carta» per pescare, «Stai» per fermarvi. Il banco si ferma a 17."
+    : "Scegliete le fiches e premete «Distribuisci» per confermare la puntata e ricevere due carte.";
   rack(document.querySelector("#blackjack .rack"), false);
   bjControls();
 }

@@ -152,16 +152,102 @@
             ><button id="spin" class="primary">Gira</button>
           </div>
           <p class="advice">
-            Scegliete il valore della fiche, poi toccate il tappeto per puntare.
-            Potete puntare su più caselle.
+            Scegliete una fiche e puntate su una o più caselle. Confermate con
+            «Gira».
           </p>
-          <details>
-            <summary>Regole e pagamenti</summary>
-            <p>
-              Un solo zero. Il pieno paga 35 a 1, le colonne e le dozzine 2 a 1,
-              le chance semplici 1 a 1. Lo zero vince solo sullo zero. Il limite
-              complessivo per giro è di 1.000 fiches. Le puntate vengono
-              addebitate quando scegliete «Gira».
+          <details class="guide">
+            <summary>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              >
+                <circle cx="20" cy="20" r="17" />
+                <circle cx="20" cy="20" r="12" />
+                <path
+                  d="M20 3v5m0 24v5M3 20h5m24 0h5M8 8l4 4m16 16 4 4M8 32l4-4M28 12l4-4M14 20h12m-6-6v12"
+                />
+                <circle cx="20" cy="20" r="3" fill="currentColor" />
+              </svg>
+              <span>Regole e pagamenti</span
+              ><small>Da 1 a 1.000 fiches per giro</small
+              ><i aria-hidden="true"></i>
+            </summary>
+            <div class="guideBody">
+              <div>
+                <h3>Come si gioca</h3>
+                <ol>
+                  <li>
+                    <strong>Scegliete le caselle</strong>
+                    <p>
+                      Toccate un numero da 0 a 36 oppure un gruppo di numeri.
+                      Ogni tocco aggiunge una fiche del valore scelto.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Controllate la puntata</strong>
+                    <p>
+                      «Annulla» toglie l’ultima fiche. «Pulisci» le ritira
+                      tutte. «Ripeti» ripristina le puntate del giro precedente.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Avviate la ruota</strong>
+                    <p>
+                      «Gira» conferma tutte le puntate e scala le fiches dal
+                      saldo. Ogni casella vincente viene pagata separatamente.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+              <div>
+                <h3>Quanto si incassa</h3>
+                <table>
+                  <caption>
+                    Esempio con 10 fiches. Il totale include la puntata
+                    restituita.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Puntata</th>
+                      <th scope="col">Paga</th>
+                      <th scope="col">Totale</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">
+                        Pieno<span>Un solo numero, incluso lo zero</span>
+                      </th>
+                      <td>35 a 1</td>
+                      <td>360</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Dozzina o colonna<span>Un gruppo di 12 numeri</span>
+                      </th>
+                      <td>2 a 1</td>
+                      <td>30</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Chance semplice<span
+                          >Rosso o nero, pari o dispari, 1–18 o 19–36</span
+                        >
+                      </th>
+                      <td>1 a 1</td>
+                      <td>20</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="guideNote">
+              <strong>Lo zero</strong> Se esce lo 0, vince soltanto la puntata
+              sullo 0. Perdono tutte le altre, compresa quella sul pari.
             </p>
           </details>
         </section>
@@ -187,15 +273,110 @@
             ><button id="double">Raddoppia</button>
           </div>
           <p class="advice" id="bjAdvice"></p>
-          <details>
-            <summary>Regole del tavolo</summary>
-            <p>
-              Un mazzo di 52 carte, mescolato a ogni mano. L’asso vale 1 o 11.
-              Il banco sta su ogni 17. Una vittoria paga 1 a 1, un blackjack
-              naturale 3 a 2. In caso di parità recuperate la puntata. Con le
-              prime due carte potete raddoppiare e ricevere una sola carta,
-              entro il limite di 1.000 fiches. Questo tavolo non prevede
-              divisione o assicurazione.
+          <details class="guide">
+            <summary>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              >
+                <path d="M12 32l-7-2a2 2 0 0 1-1-3L11 5q1-2 3-1l14 4" />
+                <rect
+                  x="14"
+                  y="10"
+                  width="20"
+                  height="27"
+                  rx="2"
+                  transform="rotate(7 24 24)"
+                />
+                <path d="M24 17l-5 7 5 6 5-6z" fill="currentColor" />
+              </svg>
+              <span>Regole e pagamenti</span
+              ><small>Da 1 a 1.000 fiches per mano</small
+              ><i aria-hidden="true"></i>
+            </summary>
+            <div class="guideBody">
+              <div>
+                <h3>Come si gioca</h3>
+                <ol>
+                  <li>
+                    <strong>Battete il banco senza superare 21</strong>
+                    <p>
+                      Le figure valgono 10 punti. L’asso vale 1 o 11, a vostro
+                      vantaggio. Le carte dal 2 al 10 valgono quanto indicato.
+                      Se superate 21, perdete subito.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Carta o Stai</strong>
+                    <p>
+                      «Carta» aggiunge una carta alla vostra mano. «Stai»
+                      conserva il punteggio e passa il turno al banco. A 21 il
+                      turno termina automaticamente.
+                    </p>
+                  </li>
+                  <li>
+                    <strong>Raddoppia</strong>
+                    <p>
+                      Con le prime due carte potete aggiungere una somma pari
+                      alla puntata e ricevere una sola carta. Il totale deve
+                      rientrare nel saldo e nel limite di 1.000 fiches.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+              <div>
+                <h3>Quanto si incassa</h3>
+                <table>
+                  <caption>
+                    Esempio con 10 fiches. Il totale include la puntata
+                    restituita.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Esito</th>
+                      <th scope="col">Paga</th>
+                      <th scope="col">Totale</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">
+                        Blackjack<span
+                          >Asso e carta da 10 punti alla prima
+                          distribuzione</span
+                        >
+                      </th>
+                      <td>3 a 2</td>
+                      <td>25</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Vittoria<span>Superate il banco o il banco sballa</span>
+                      </th>
+                      <td>1 a 1</td>
+                      <td>20</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Parità<span>Stesso punteggio o due blackjack</span>
+                      </th>
+                      <td>—</td>
+                      <td>10</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="guideNote">
+              <strong>Regole della casa</strong> Il banco pesca finché ha meno
+              di 17 punti. Si ferma anche con asso e 6. Un blackjack batte un 21
+              ottenuto con più carte. Il mazzo di 52 carte viene mescolato a
+              ogni mano. Non sono previste divisione delle coppie o
+              assicurazione.
             </p>
           </details>
         </section>
