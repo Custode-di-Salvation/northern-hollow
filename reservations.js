@@ -2,18 +2,7 @@ const { DatabaseSync } = require("node:sqlite");
 const { rooms } = require("./src/_data/hotel");
 const { randomUUID } = require("node:crypto");
 
-function earliest() {
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "America/New_York",
-  }).format(new Date());
-  return today;
-}
-function validDate(value) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value))
-    return false;
-  const d = new Date(value);
-  return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value;
-}
+const {earliest,validDate}=require("./reception/dates.cjs");
 function reservations(file) {
   const db = new DatabaseSync(file);
   db.exec(`PRAGMA busy_timeout=5000;

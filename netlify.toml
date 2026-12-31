@@ -1,0 +1,13 @@
+[build]
+command = "npm run build"
+publish = "_site"
+
+[build.environment]
+NODE_VERSION = "22"
+SITE_URL = "https://northen-hollow.netlify.app"
+
+[functions]
+node_bundler = "esbuild"
+
+[functions.members]
+included_files = ["private/*.webp", "private/lounge.html", "private/tables-shell.html"]

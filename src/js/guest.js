@@ -1,9 +1,10 @@
 (() => {
-  if (location.origin !== "http://127.0.0.1:1893") return;
+  const online = location.origin === "https://northen-hollow.netlify.app";
+  if (!online && location.origin !== "http://127.0.0.1:1893") return;
   const cash =
     "https://salvation-portafoglio.salvation-newsboard-bridge.workers.dev";
   const tables = "/members/azar/tavoli/";
-  if (location.pathname === "/js/visit.html") {
+  if (["/js/visit.html", "/js/visit", "/js/visit/"].includes(location.pathname)) {
     const [key, id] = location.hash.slice(1).split(".");
     history.replaceState(null, "", location.pathname);
     const visit = JSON.parse(sessionStorage.getItem("gnh-check") || "null");
@@ -24,7 +25,7 @@
   button.onclick = (e) => {
     e.preventDefault();
     const key =
-      "gnh-" +
+      (online ? "gno-" : "gnh-") +
       Array.from(crypto.getRandomValues(new Uint8Array(24)), (v) =>
         v.toString(16).padStart(2, "0"),
       ).join("");
@@ -33,7 +34,7 @@
       JSON.stringify({ key, time: Date.now() }),
     );
     location.assign(
-      "https://salvation.forumcommunity.net/?pag=gnhaccess&v=2#" + key,
+      "https://salvation.forumcommunity.net/?pag=gnhaccess&v=3#" + key,
     );
   };
   const frame = document.getElementById("officialTables");

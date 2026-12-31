@@ -11,8 +11,9 @@ css=(h/'_site/css/hollow.css').read_text()+(a/'table.css').read_text()
 css=re.sub(r'url\(/fonts/([^)]+)\)',lambda m:'url('+data(h/'_site/fonts'/m[1],'font/woff2')+')',css).replace('/img/favicon.svg',icon)
 js=(a/'table.js').read_text()
 js=js[:js.index('const forumOrigin')] + '''const hotelUser=Number(location.hash.slice(1)),boundViewer=hotelUser;
-function backToHotel(){parent.postMessage({azarExit:true}, "http://127.0.0.1:1893")}
-new ResizeObserver(()=>parent.postMessage({azarHeight:Math.ceil(document.body.getBoundingClientRect().height)+2}, "http://127.0.0.1:1893")).observe(document.body);
+const hotelOrigin=new URL(document.referrer).origin;
+function backToHotel(){parent.postMessage({azarExit:true}, hotelOrigin)}
+new ResizeObserver(()=>parent.postMessage({azarHeight:Math.ceil(document.body.getBoundingClientRect().height)+2}, hotelOrigin)).observe(document.body);
 ''' +js[js.index('function clearIdentity'):]
 js=js.replace('viewer: await forumViewer(),','user:hotelUser,').replace('proof: await silentProof(),','')
 page=(a/'tables.html').read_text()

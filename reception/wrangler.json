@@ -1,0 +1,14 @@
+{
+  "name": "gnh-reception",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gnh-reservations",
+      "database_id": "7e1fcb15-1c04-4676-a07b-1a0c897679fe"
+    }
+  ]
+}

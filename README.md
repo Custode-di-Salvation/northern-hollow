@@ -29,7 +29,7 @@ Per le carte del Kiln e della Coalbox consultare le [note del bar](BAR.md).
 
 Avviare con Node 24 e `npm start`. Il collegamento nella sala El Azar apre [la cassa e i tavoli](http://127.0.0.1:1893/members/azar/tavoli/). Anche il collegamento diretto passa dal portale. Su 127.0.0.1:1893 la cassa usa il Portafoglio ufficiale di Salvation. Occorre essere già collegati a ForumCommunity nello stesso browser. Il cambio modifica il saldo di gioco ufficiale. Per le prove usare una porta diversa.
 
-La pagina tecnica gnhaccess ritorna all’Hotel attraverso src/js/visit.html. Il Worker usa lo stesso identificativo proveniente dal browser già usato dallo shop. La verifica del gruppo e dei personaggi non garantisce l’identità di chi presenta tale ID. Il collegamento è configurato per l’origine locale. Per cambiare dominio aggiornare insieme guest.js, pagina tecnica, server e Worker.
+La pagina tecnica gnhaccess ritorna all’Hotel attraverso src/js/visit.html. Il Worker usa lo stesso identificativo proveniente dal browser già usato dallo shop. La verifica del gruppo e dei personaggi non garantisce l’identità di chi presenta tale ID. Il collegamento accetta l’origine locale e https://northen-hollow.netlify.app. Per cambiare dominio aggiornare insieme guest.js, pagina tecnica, server e Worker.
 
 La cartella integration conserva la pagina tecnica, la patch rispetto al Worker precedente a El Azar e il generatore degli asset. Dopo la build dell’Hotel eseguire il generatore dalla cartella del Worker. Il Worker e D1 sono gestiti separatamente dal sito. La migrazione private/azar/wallet-d1.sql è già applicata. Il solo push del sito non pubblica il server Node.
 
@@ -66,3 +66,9 @@ Il componente forum.js risponde solo al frame previsto. table.js chiede il visit
 Il percorso D1 in private/azar/worker.mjs è separato dalla demo e dal gateway SQLite. routes(config, assets) riceve un gestore degli asset e i parametri origin, issuer, authorize, token, jwks, client e uidClaim. Devono provenire dalla configurazione fidata del server. Occorre la conferma della piattaforma che il campo firmato indicato da uidClaim coincide con ff_mid. Non dedurlo dal nome utente o dal solo sub. Registrare il callback HTTPS /members/azar/tavoli/callback e limitare il destinatario in forum.js all’origine effettiva dei tavoli.
 
 Il flusso richiede un client pubblico autorizzato con PKCE S256, prompt=none, iframe consentito e sessione disponibile nel browser. Il server scambia un codice monouso per ciascuna azione e verifica il token firmato prima di consultare D1. Evitare di registrare query del callback o corpi delle richieste. Se il fornitore richiede interazione, rifiutare l’accesso. Nessun fallback sull’ID dichiarato. I test usano esclusivamente un emittente simulato e non certificano la disponibilità di OpenID Connect su ForumCommunity.
+
+## Sito pubblico
+
+Il deploy Netlify usa netlify.toml e le funzioni members e reception. La pagina tecnica di Salvation riconosce i prefissi gnh- per lo sviluppo e gno- per il sito pubblico. L’ingresso scenografico non protegge dati riservati.
+
+Le prenotazioni online usano il Worker gnh-reception e il database separato gnh-reservations. La conferma assegna una camera per tutto l’intervallo, partenza esclusa. Le richieste ripetute con lo stesso identificativo restituiscono la stessa conferma. Tenere privato il riferimento di cancellazione. Il database SQLite locale non viene sincronizzato. Le modifiche a reception/worker.mjs e all’inventario richiedono anche la pubblicazione del Worker di reception.
