@@ -1,0 +1,18 @@
+{% macro drinks(sections) %}
+{% for group in sections %}
+<section class="menu-cat" id="{{group.id}}">
+  <h3 class="menu-cat-title">{{group.title}}</h3>
+  {% for item in group.items %}
+  <div class="menu-item">
+    <div class="menu-item-row"><span>{{item.name}}</span><span class="menu-item-price">${{item.price}}</span></div>
+    {% if item.note %}<p class="menu-item-desc">{{item.note}}</p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endmacro %}
+{% macro index(sections) %}
+<nav class="wine-index" aria-label="Distillati e cocktail">
+{% for group in sections %}<a href="#{{group.id}}">{{group.title}}</a>{% endfor %}
+</nav>
+{% endmacro %}

@@ -1,0 +1,41 @@
+{% from "bar.njk" import drinks,index %}
+<section class="wrap drinks" id="coalbox-list">
+  <div class="section-head">
+    <div class="eyebrow">The Coalbox</div>
+    <h2>La carta dei sigari</h2>
+    <p>Il maître vi presenta la selezione dell’humidor in poltrona e vi consiglia un distillato da abbinare.</p>
+  </div>
+  <nav class="wine-index" aria-label="Sezioni della carta">
+    {% for group in bar.humidor %}<a href="#{{group.id}}">{{group.title}}</a>{% endfor %}
+    <a href="#distillati">Distillati</a><a href="#cocktail">Cocktail</a>
+  </nav>
+  <p class="wine-key">Prezzi in dollari USA per singolo sigaro · Il cepo indica il diametro in sessantaquattresimi di pollice.</p>
+  {% for group in bar.humidor %}
+  <section class="wine-section cigars" id="{{group.id}}">
+    <h3 id="title-{{group.id}}">{{group.title}}</h3>
+    <table aria-labelledby="title-{{group.id}}">
+      <thead><tr><th scope="col">Sigaro</th><th scope="col" aria-label="Lunghezza in millimetri">mm</th><th scope="col">Cepo</th><th scope="col">Prezzo</th></tr></thead>
+      <tbody>
+      {% for item in group.items %}
+        <tr><th scope="row">{{item.brand}}<span>{{item.format}}</span></th><td>{{item.length}}</td><td>{{item.ring}}</td><td>${{item.price}}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endfor %}
+  <div class="menu-cat">
+    <h3 class="menu-cat-title">Della casa</h3>
+    <div class="menu-item">
+      <div class="menu-item-row"><span>Sigaro della casa</span><span class="menu-item-price">$24</span></div>
+      <p class="menu-item-desc">Arrotolato a mano per la Coalbox su ordinazione mensile.</p>
+    </div>
+  </div>
+  <div class="section-head" id="distillati">
+    <div class="eyebrow">The Coalbox</div>
+    <h2>Distillati e cocktail</h2>
+  </div>
+  {{index(bar.coalbox)}}
+  <p class="wine-key">Prezzi in dollari USA · Distillati da 45 ml · Cocktail a bicchiere</p>
+  {{drinks(bar.coalbox)}}
+  <a href="/ristorazione/kiln/#kiln-list">La carta del Kiln ↗</a>
+</section>

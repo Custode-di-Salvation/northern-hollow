@@ -1,94 +1,24 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ title }} | Grand Northern Hollow Hotel</title>
-<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
-<meta name="description" content="Grand Northern Hollow Hotel — un rifugio senza tempo ai margini di Salvation, West Virginia. Dal 1893.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="/css/hollow.css">
-</head>
-<body>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/">
-        <span class="name">Grand Northern Hollow</span>
-        <span class="sub">Est. 1893 &middot; Salvation, WV</span>
-      </a>
-      <nav class="main-nav">
-        <ul>
-          <li><a href="/soggiorno/" {% if page.url == '/soggiorno/' %}class="active"{% endif %}>Soggiorno</a></li>
-          <li><a href="/ristorazione/" {% if page.url == '/ristorazione/' %}class="active"{% endif %}>Ristorazione</a></li>
-          <li><a href="/benessere/" {% if page.url == '/benessere/' %}class="active"{% endif %}>Benessere &amp; Natura</a></li>
-          <li><a href="/concierge/" {% if page.url == '/concierge/' %}class="active"{% endif %}>Concierge</a></li>
-          <li><a href="/eventi/" {% if page.url == '/eventi/' %}class="active"{% endif %}>Eventi</a></li>
-          <li><a href="/storia/" {% if page.url == '/storia/' %}class="active"{% endif %}>La nostra storia</a></li>
-        </ul>
-        <button class="nav-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-      </nav>
-      <div class="nav-side">
-        <a class="btn-outline" href="/soggiorno/#richiesta"><i class="fa-regular fa-calendar"></i> Prenota</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    {{ content | safe }}
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="name">Grand Northern Hollow</div>
-          <p>Una tenuta storica ai margini di Salvation, West Virginia, dove il silenzio è d'oro e la discrezione è una promessa. Dal 1893.</p>
-        </div>
-        <div class="footer-col">
-          <h5>La Tenuta</h5>
-          <ul>
-            <li><a href="/soggiorno/">Soggiorno</a></li>
-            <li><a href="/ristorazione/">Ristorazione</a></li>
-            <li><a href="/benessere/">Benessere &amp; Natura</a></li>
-            <li><a href="/eventi/">Eventi &amp; Ritiri</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Informazioni</h5>
-          <ul>
-            <li><a href="/concierge/">Concierge &amp; Esperienze</a></li>
-            <li><a href="/informazioni/">Informazioni &amp; Policy</a></li>
-            <li><a href="/soggiorno/#richiesta">Ala Ovest</a></li>
-            <li><a href="/onyx/">Onyx Lounge</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Contatti</h5>
-          <ul>
-            <li>reception@grandnorthernhollow.com</li>
-            <li>+1 (304) 555&ndash;0119</li>
-            <li>Reception attiva 24 ore</li>
-            <li><a href="/lavora-con-noi/">Lavora con noi</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="sky-widget" id="skyWidget">
-      <span><i class="fa-solid fa-sun"></i> Alba <b id="sunriseTime">...</b></span>
-      <span><i class="fa-solid fa-cloud-moon"></i> Tramonto <b id="sunsetTime">...</b></span>
-      <span><i class="fa-regular fa-moon"></i> <b id="moonPhase">...</b></span>
-    </div>
-    <div class="footer-bottom">
-      <div class="wrap footer-bottom-inner">
-        <span>&copy; 2026 Grand Northern Hollow Hotel. Tutti i diritti riservati.</span>
-        <a class="footer-seal" href="/onyx/" aria-label="" tabindex="-1"></a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/js/hollow.js" defer></script>
-</body>
-</html>
+{% from 'ui.njk' import logo,image %}
+<!doctype html><html lang="it"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{p.title}}{% if p.path %} · Grand Northern Hollow Hotel{% endif %}</title>
+<meta name="description" content="{{p.desc|escape}}">
+<meta property="og:title" content="{{p.title}}"><meta property="og:description" content="{{p.desc|escape}}">
+<meta property="og:type" content="website"><meta property="og:url" content="{{page.url|absolute}}">
+<meta property="og:image" content="{{('/photos/'+p.photos[0]+'-1100.webp')|absolute}}">
+<link rel="icon" href="/img/favicon.svg"><link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/hollow.css"><script defer src="/js/hollow.js"></script>
+{% if not p.path or p.id=='ember' %}<script type="application/ld+json">{{p|schema|safe}}</script>{% endif %}
+</head><body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header><button id="open" aria-label="Menu" aria-haspopup="dialog" aria-controls="menu"><span class="hamb"></span><span>Menu</span></button>{{logo()}}<a class="btn" href="/soggiorno/#richiesta">Reservations</a></header>
+<dialog id="menu" aria-label="Menu"><form method="dialog"><button autofocus>× &nbsp; Chiudi</button></form>
+<nav>{% for key,name in hotel.nav %}<a href="/{{key}}/" {% if key==p.path or key==p.parent %}aria-current="true"{% endif %}>{{name}}</a>{% endfor %}</nav>
+<a href="/informazioni/">Contact</a><a href="/soggiorno/#richiesta">Reservations</a><a href="/members/">Private Members’ Portal</a></dialog>
+<main id="main">{{content|safe}}</main>
+<footer><div class="foot"><div><i class="maze"></i>{{logo()}}</div>
+<nav aria-label="La tenuta"><small>La tenuta</small>{% for k,v in hotel.nav %}{% if loop.index==5 %}</nav><nav aria-label="Da vivere"><small>Da vivere</small>{% endif %}<a href="/{{k}}/">{{v}}</a>{% endfor %}</nav>
+<nav aria-label="Informazioni"><small>Informazioni</small><a href="/informazioni/">Contact & Policy</a><a href="/lavora-con-noi/">Lavora con noi</a><a href="/members/">Private Members’ Portal</a><a href="/soggiorno/#richiesta">Reservations</a></nav>
+<div><small>Reception · 24 ore</small><a href="tel:+13045550119">+1 (304) 555–0119</a><a href="mailto:reception@grandnorthernhollow.com">reception@grandnorthernhollow.com</a><div id="skyWidget">Alba <span id="sunriseTime"></span> · Tramonto <span id="sunsetTime"></span><br><span id="moonPhase"></span></div></div></div>
+<div class="legal"><span class="mono">GNH</span> © 2026 Grand Northern Hollow Hotel · Tutti i diritti riservati</div></footer>
+</body></html>

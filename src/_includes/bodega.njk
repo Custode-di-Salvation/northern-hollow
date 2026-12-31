@@ -1,0 +1,48 @@
+<section class="section tight" id="carta">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">La Bodega</div>
+      <h2>Carta dei vini</h2>
+      <p>Per la vostra cena, il sommelier sarà lieto di suggerirvi un abbinamento con i piatti dell’Ember.</p>
+    </div>
+    <nav class="wine-index" aria-label="Sezioni della carta">
+      {% for section in cellar %}<a href="#{{section.id}}">{{section.title}}</a>{% endfor %}
+      <a href="#degustazioni">Degustazioni</a>
+    </nav>
+    <p class="wine-key">Prezzi in dollari USA · S.A. indica un vino senza annata. Il trattino indica il servizio solo in bottiglia.</p>
+    {% for section in cellar %}
+    <section class="wine-section" id="{{section.id}}" aria-labelledby="wine-{{section.id}}">
+      <h3 id="wine-{{section.id}}">{{section.title}}</h3>
+      <table aria-labelledby="wine-{{section.id}}">
+        <thead><tr><th scope="col">Annata</th><th scope="col">Vino</th><th scope="col">Calice</th><th scope="col">Bottiglia</th></tr></thead>
+        <tbody>
+        {% for wine in section.items %}
+        <tr>
+          <td>{{wine.year or 'S.A.'}}</td>
+          <th scope="row">{{wine.label}}<span>{% if wine.label!=wine.producer %}{{wine.producer}}<i aria-hidden="true"> · </i>{% endif %}<span class="origin">{{wine.region}}</span></span></th>
+          <td>{% if wine.glass %}${{wine.glass}}{% else %}—{% endif %}</td>
+          <td>${{wine.bottle}}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endfor %}
+    <div class="menu-cat" id="degustazioni">
+      <h3 class="menu-cat-title">Degustazioni</h3>
+      {% for nome, testo in [
+        ['Il tavolo della Rotonda', 'Degustazione guidata al tavolo circolare in noce, per un massimo di dodici ospiti.'],
+        ['La verticale', 'Tre annate del Gran Reserva 904 di La Rioja Alta, 2010, 2011 e 2015, con piccoli assaggi dell’Ember Dining Room.'],
+        ['Cena privata', 'Su prenotazione, la Rotonda accoglie fino a dodici commensali attorno al tavolo in noce.'],
+        ['Il salotto privato', 'Un tavolo per quattro o sei ospiti, anche per incontri con produttori e collezionisti.']
+      ] %}
+      <div class="menu-item">
+        <div class="menu-item-row">{{nome}}</div>
+        <p class="menu-item-desc">{{testo}}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="menu-note">Per una degustazione, indicateci la data che preferite e il numero di ospiti.</p>
+    <a class="btn" href="mailto:reception@grandnorthernhollow.com?subject=La%20Bodega%20%E2%80%94%20Degustazione">Richiedi una degustazione ↗</a>
+  </div>
+</section>

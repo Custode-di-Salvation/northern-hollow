@@ -1,0 +1,36 @@
+# La Bodega · Note di redazione
+
+La carta in `src/_data/cellar.js` utilizza etichette e annate documentate. I prezzi in dollari sono scelte di gioco per la sala del Grand Northern Hollow. Non sono quotazioni dei produttori. Le tre referenze di Jerez sono senza annata. Il prezzo al calice è facoltativo. La verticale dei rossi della Rioja è descritta anche in `src/_includes/bodega.njk`.
+
+## Schede di riferimento
+
+- [Raventós i Blanc Blanc de Blancs 2022](<https://www.vselections.com/webmedia/Raventos%20i%20Blanc%20Blanc%20de%20Blancs%202022%20Technical%20Sheet.pdf#page=1>)
+- [Louis Roederer Cristal 2015](<https://app.louis-roederer.com/QR/01/07/-/2015/C/>)
+- [Dom Pérignon vintage 2013](<https://www.bbr.com/products-20138000200-2013-champagne-dom-perignon-brut>)
+- [Pazo de Señorans Albariño 2023](<https://www.alliancewine.com/umbraco/Surface/Pdf/DownloadPdf?culture=en-GB&pageName=albari%C3%B1o_2023_1516&url=https%3A%2F%2Fwww.alliancewine.com%2Fpazo-senorans%2Falbarino-2023-1516%3FaltTemplate%3DwinePdf#page=1>)
+- [López de Heredia Viña Gravonia blanco 2016](<https://www.pibernat.es/es/vinos-seleccion/vina-tondonia/gravonia-blanco-2016>)
+- [William Fevre Chablis Montée de Tonnerre 2022](<https://www.bbr.com/products-20228013916-2022-chablis-montee-de-tonnerre-1er-cru-domaine-william-fevre-burgundy>)
+- [Jermann Vintage Tunina 2022](<https://www.laithwaites.co.uk/product/jermann-vintage-tunina-2022/3565222>)
+- [Château d’Esclans Garrus 2021](<https://www.esclans.com/wp-content/uploads/2023/07/sheet-garrus-2021.pdf#page=1>)
+- [La Rioja Alta Gran Reserva 904 2015](<https://www.riojalta.com/media/Gran_Reserva_904-2015_tTTbJ0H.pdf#page=1>)
+- [La Rioja Alta Gran Reserva 904 2011](<https://www.klwines.com/products/details/1495763>)
+- [La Rioja Alta Gran Reserva 904 2010](<https://www.riojalta.com/media/8cc8f630c2ba554a1c7f9a463465094e8d416ec4.pdf#page=1>)
+- [Vega Sicilia Valbuena 5 2019](<https://www.pibernat.es/es/vinos-seleccion/vega-sicilia/valbuena-2019>)
+- [Vega Sicilia Único 2014](<https://www.laithwaites.co.uk/product/vega-sicilia-unico-2014/0926414>)
+- [Alvaro Palacios Les Terrasses 2021 Priorat](<https://www.klwines.com/products/details/1737516>)
+- [Château Lynch Bages 2016](<https://www.lynchbages.com/wp-content/uploads/2022/10/Chateau-Lynch-Bages-2016-ENG.pdf#page=1>)
+- [Château Margaux 2010](<https://chateau-margaux.com/en/vins/grand-vin-du-chateau-margaux-2010>)
+- [Louis Jadot Gevrey Chambertin 2020](<https://www.klwines.com/products/details/1657318>)
+- [Tenuta San Guido Sassicaia 2019](<https://www.tenutasanguido.com/en/sassicaia-2019-en>)
+- [Marchesi Antinori Tignanello 2020](<https://www.antinori.it/en/vino/tignanello-en/?gen_pdf=1&wineyear=2020#page=1>)
+- [Giacomo Conterno Barolo Francia 2018](<https://www.bbr.com/products-20188017754-2018-barolo-francia-giacomo-conterno-piedmont-italy>)
+- [Château d’Yquem 2015](<https://www.bordeaux-tradition.com/wp-content/uploads/2018/01/Yquem-2015-FT-FR.pdf#page=2>)
+- [Grahams vintage port 2011](<https://www.grahams-port.com/files/year/58_2011_file.pdf#page=1>)
+- [Blandys Bual 2008 Colheita Madeira](<https://blandys.com/wp-content/uploads/2025/02/Blandy_s-Colheita-Bual-2008.pdf#page=1>)
+- [Gonzalez Byass Tio Pepe fino sherry](<https://www.gonzalezbyass.com/sites/www.gonzalezbyass.com/files/2025-10/TioPepe-ENG_compressed.pdf#page=1>)
+- [Lustau East India Solera sherry](<https://www.thewhiskyexchange.com/p/65907/lustau-east-india-solera-sherry>)
+- [Lustau Pedro Ximenez San Emilio sherry](<https://lustau.es/en/shop/sherry-wines/solera-familiar-en/lustau-px-san-emilio/>)
+- [R Lopez de Heredia Viña Tondonia Reserva 2012](<https://www.klwines.com/products/details/1760870>)
+- [Biondi Santi Brunello di Montalcino 2017](<https://biondisanti.it/it/prodotti/vini/7/vini/77/index.php?a=2017&id_prod=77>)
+- [Muga rosado 2023](<https://www.falstaff.com/es/vinos/bodegas-muga-2023-muga-rosado>)
+- [Bisol Crede Prosecco 2023](<https://www.martel.ch/product/api/pdf?language=de-DE&productId=cccf6c2055284acc86509bae0a715946#page=1>)

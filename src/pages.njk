@@ -1,0 +1,56 @@
+---
+layout: base.njk
+pagination:
+  data: hotel.pages
+  size: 1
+  alias: p
+permalink: "{{ p.path | link }}"
+---
+{% from 'ui.njk' import image,booking,preview,agenda,arrows %}
+{% set k=p.path %}
+{% if not k %}
+{% include 'home.njk' %}
+{% else %}
+<section class="cover {{p.parent or k}}">
+<div><nav aria-label="Percorso"><a href="/">Home</a> / {% if p.parent %}<a href="/{{p.parent}}/">{{hotel.nav[p.parent]}}</a> / {% endif %}{{p.title}}</nav>
+<h1>{{p.title}}</h1><p>{{p.desc}}</p>
+{% if p.id=='bodega' %}<a class="wine-link" href="#carta">Carta dei vini e degustazioni ↓</a>{% endif %}
+{% if p.id=='kiln' %}<a class="wine-link" href="#kiln-list">Distillati e cocktail ↓</a>{% elif p.id=='coalbox' %}<a class="wine-link" href="#coalbox-list">Sigari, distillati e cocktail ↓</a>{% endif %}
+{% if p.area %}<small>{{p.area}} m² · {{p.guests}} ospiti</small><br><a class="btn" href="#richiesta">Reservations</a>
+{% elif p.info %}<p class="meta">{{p.info}}</p><a href="mailto:reception@grandnorthernhollow.com?subject={{p.title|encoded}}">Contatta la reception ↗</a>{% elif k=='soggiorno' %}<a href="#richiesta">Verifica disponibilità ↓</a>{% endif %}</div>
+{{image(p.photos[0],p.title,true,'(max-width:760px) 100vw, 58vw')}}</section>
+{% if k=='soggiorno' %}
+<section class="wrap"><h2>Camere e suite</h2><div class="filters"><label>Tipologia<select id="kind"><option value="">Tutte</option><option>Camera</option><option>Suite</option><option>Residenza</option></select></label><label>Ospiti<select id="guests">{% for n in range(1,6) %}<option>{{n}}</option>{% endfor %}</select></label><output id="result" aria-live="polite"></output></div>
+<div class="pair">{% for x in hotel.rooms %}{{preview(x)}}{% endfor %}</div></section>
+{% elif k=='benessere' or k=='ristorazione' %}
+<section class="wrap pair"><h2 class="sr">Luoghi</h2>{% for x in hotel.venues %}{% if x.parent==k %}{{preview(x)}}{% endif %}{% endfor %}</section>
+{% elif p.area %}
+<section class="wrap narrow"><h2>La sistemazione</h2><p>{{p.beds}} · {{p.area}} m² · {{p.guests}} ospiti</p>{% if p.kind=='Suite' %}<p>Purificatori HEPA e vetri con trattamento anti-UV.</p>{% endif %}<a href="/informazioni/">Servizi, accessibilità e richieste particolari ↗</a></section>
+{% elif p.body %}<section class="wrap narrow"><p>{{p.body}}</p></section>
+{% elif k=='storia' %}
+<section class="wrap"><h2>Una casa del 1893</h2>{% for year,story in [['1893',archive.storia[0]],['1897','Apre la sala da ballo, oggi The Gallery.'],['1905',archive.storia[2]],['1912','La nuova piscina coperta completa l’ala est.'],['Metà Novecento',archive.storia[3]],['Gennaio 2027','Isabel Beatriz de Silva y Mendoza completa il restauro della casa nella tradizione degli American Great Camps. Il castagno americano, l’arenaria locale e i tetti in ardesia scura fanno da cornice alla collezione d’arte.']] %}<div class="row"><h3>{{year}}</h3><p>{{story}}</p></div>{% endfor %}</section>
+<section class="split">{{image('estate5','Il padiglione fra le siepi')}}<div><h2>Il parco</h2><p>Dal giardino delle sculture al padiglione panoramico, il sentiero si apre sulla valle. Il labirinto è sempre accessibile. La mappa è disponibile alla reception.</p><a href="/journal/labirinto/">La storia del labirinto ↗</a></div></section><section class="split arte">{{image("hallfiresidelounge","Il camino e le poltrone del Fireside Lounge")}}<div><small>Grand Hall</small><h2>Fireside Lounge</h2><p>Oltre il banco della reception, le vetrine del Cabinet of Curiosities raccolgono gli oggetti della collezione di Isabel. Fra gli oggetti della casa si riconoscono i ricordi della famiglia Horne. Il Fireside Lounge accoglie anche chi si ferma soltanto per una conversazione davanti al camino.</p></div></section>
+{% elif k=='arte' %}<section class="split">{{image('gallery1','Le opere esposte a The Gallery')}}<div><h2>The Gallery</h2><p>Nell’antica sala da ballo, i dipinti si alternano alle grandi finestre. Fra le colonne in ghisa del 1897, una pedana modulare e un pianoforte a coda trasformano la sala espositiva in uno spazio per recital, musica da camera e jazz. Il percorso prosegue tra i ritratti della famiglia Horne e, all’aperto, nel giardino delle sculture.</p><a href="/journal/restauro/">Leggi del restauro ↗</a></div></section>
+<section class="split arte">{{image('gallery6','El jardín de las horas')}}<div><small>La collezione · The Gallery</small><h2 lang="es"><em>El jardín de las horas</em></h2><p>Nel giardino sta scendendo la sera. Fra gli alberi, figure di età diverse si raccolgono intorno all’acqua. Una meridiana consumata dal tempo richiama quella nascosta nel labirinto della tenuta.</p><p>Commissionato da Isabel per la sala da ballo, il grande olio riprende la tradizione allegorica del Seicento spagnolo e napoletano.</p><a href="/journal/labirinto/">La meridiana di Elara ↗</a></div></section>
+{% elif k=='journal' %}<section class="wrap pair"><h2 class="sr">Storie</h2>{% for x in hotel.stories %}{{preview(x)}}{% endfor %}</section>
+{% elif k=='lavora-con-noi' %}{% include 'jobs.njk' %}
+{% elif k=='informazioni' %}
+<section class="wrap"><h2>Reception · 24 ore</h2><a href="mailto:reception@grandnorthernhollow.com">reception@grandnorthernhollow.com</a> · <a href="tel:+13045550119">+1 (304) 555–0119</a>
+{% for title in ['Arrivi e trasporti','Animali','Etichetta','Accessibilità'] %}<div class="row"><h3>{{title}}</h3><div>{% set i=loop.index0*2 %}{% if i==0 %}<p>{{archive.informazioni[0]}}</p>{% else %}<p>{{archive.informazioni[i-1]}}</p><p>{{archive.informazioni[i]}}</p>{% endif %}</div></div>{% endfor %}</section>
+{% elif k=='concierge' or k=='eventi' %}
+<section class="wrap">{% for name in (['Escursioni','Caccia privata','Passeggiate notturne'] if k=='concierge' else ['La sala da ballo','Ricevimenti']) %}<div class="row"><h3>{{name}}</h3><p>{{archive[k][loop.index0]}}</p></div>{% endfor %}</section>
+<section class="wrap request" id="{{'richiesta-evento' if k=='eventi' else 'richiesta-concierge'}}"><h2>Richiesta privata</h2><p>Raccontateci i vostri desideri. Potrete rivedere la richiesta prima di inviarla via email alla reception.</p><form class="booking" data-mail="{{p.title}}">
+<label>Nome e cognome<input required name="nome"></label>{% if k=='eventi' %}<label>Tipo di evento<input required name="evento"></label><label>Ospiti<input type="number" min="1" name="ospiti"></label>{% else %}<label>Camera (facoltativa)<input name="camera"></label><label>Esperienza<input required name="esperienza"></label>{% endif %}<label>Data indicativa<input type="date" name="data"></label><label>Note<textarea name="note"></textarea></label><button class="btn">Prosegui via email ↗</button></form></section>
+{% endif %}
+{% if p.photos.length>1 %}<section class="gallery wrap" aria-label="Galleria fotografica">{% for photo in p.photos %}<button data-photo aria-label="Ingrandisci {{p.title}} {{loop.index}}">{{image(photo,p.title+' · '+loop.index,false,'50vw')}}</button>{% endfor %}</section>
+<dialog id="light"><form method="dialog"><button autofocus>× Chiudi</button></form><img alt="">{{arrows()}}</dialog>{% endif %}
+{% if p.id=='bodega' %}
+<section class="split ristorazione">{{image('bodega5','La Reserva Privada')}}<div><small>La collezione di Isabel</small><h2 lang="es">La Reserva Privada</h2><p>Accanto alla Rotonda, Isabel custodisce le bottiglie raccolte durante le sue visite ai produttori. Fra le annate storiche riposano vini che le ricordano una tavola, un viaggio o un incontro. La riserva è destinata alla famiglia e ai suoi ospiti.</p></div></section>
+{% endif %}
+{% if p.id=='ember' or p.id=='kiln' or p.id=='coalbox' or p.id=='bodega' %}{% include p.id+'.njk' %}{% endif %}
+{% if k=='journal' or k=='arte' %}{{agenda(hotel.events)}}{% endif %}
+{% if k=='soggiorno' or p.area %}<section class="wrap request" id="richiesta"><h2>Reservations</h2><p>Indicate le date del soggiorno e il numero di ospiti. Vi mostreremo le camere disponibili per l’intero periodo.</p>{{booking(hotel.rooms,p.id)}}
+<details><summary>Annulla una prenotazione</summary><form id="cancel"><label>Riferimento privato<input required name="reference" maxlength="36" autocomplete="off"></label><button class="btn">Annulla soggiorno</button><p role="status"></p></form></details>
+<script defer src="/js/booking.js"></script></section>{% endif %}
+{% if p.area %}<section class="wrap"><h2>Altre sistemazioni</h2>{% for x in hotel.rooms %}{% if x.id!=p.id and (x.max>=p.max or p.id=='family') %}<a class="related" href="/{{x.path}}/">{{x.title}} ↗</a>{% endif %}{% endfor %}</section>{% endif %}
+{% endif %}

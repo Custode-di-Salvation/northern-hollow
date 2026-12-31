@@ -4,14 +4,20 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "npx @11ty/eleventy --serve",
-    "build": "npx @11ty/eleventy"
+    "start": "npm run build && node server.js",
+    "build": "eleventy",
+    "test": "node --test reservations.test.js private/azar/casino.test.js private/azar/identity.test.mjs && node private/azar/d1-check.mjs",
+    "forum-test": "AZAR_SANDBOX=1 PORT=1895 GNH_DB=:memory: AZAR_DB=:memory: node server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.6"
+    "@11ty/eleventy": "^3.1.6",
+    "miniflare": "^3.20250718.3"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
   }
 }

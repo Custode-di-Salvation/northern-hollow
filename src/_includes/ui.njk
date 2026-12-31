@@ -1,0 +1,24 @@
+{% macro image(key,alt,first=false,size='100vw') %}
+{% if key|exists %}<img width="1536" height="1024" src="/photos/{{key}}-1100.webp" srcset="/photos/{{key}}-640.webp 640w, /photos/{{key}}-1100.webp 1100w, /photos/{{key}}-1800.webp 1800w" sizes="{{size}}" alt="{{key|caption(alt)|escape}}" {% if first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>{% else %}<span class="missing">Fotografia in preparazione · {{alt}}</span>{% endif %}
+{% endmacro %}
+{% macro logo() %}<a class="brand" href="/"><span>Grand Northern Hollow</span><small>Tucker County · West Virginia &nbsp; / &nbsp; Est. 1893</small></a>{% endmacro %}
+{% macro arrows() %}<div class="controls"><button type="button" aria-label="Fotografia precedente" data-step="-1">⟵</button><output aria-live="polite">01 / 04</output><button type="button" aria-label="Fotografia successiva" data-step="1">⟶</button></div>{% endmacro %}
+{% macro booking(rooms,current='') %}
+<form class="booking" {% if not rooms %}action="/soggiorno/#richiesta"{% else %}id="reserve" method="post" action="/api/book"{% endif %}>
+{% for name,label in [['arrivo','Check-in'],['partenza','Check-out']] %}<label><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10H21M8 2V8M16 2V8"/></svg>{{label}}<input type="date" required name="{{name}}" aria-label="{{label}}"></label>{% endfor %}
+<label><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M2 21v-2a8 7 0 0 1 16 0v2M16 4q6 4 0 7m2 2q5 2 4 8"/></svg>Guests<select name="ospiti" aria-label="Guests">{% for n in range(1,6) %}<option {% if n==2 %}selected{% endif %}>{{n}}</option>{% endfor %}</select></label>
+{% if rooms %}
+<div class="inventory" aria-live="polite"><p id="stock">Indicate le date di arrivo e partenza.</p></div>
+<fieldset id="choices" hidden><legend>Sistemazioni disponibili</legend>
+{% for r in rooms %}<label hidden><input type="radio" name="camera" value="{{r.id}}" required {% if current==r.id %}checked{% endif %}><span>{{r.title}}</span><small></small></label>{% endfor %}
+</fieldset>
+<div class="identity" hidden>
+<label>Nome e cognome dell’ospite principale<input required maxlength="120" name="nome" autocomplete="off"></label>
+<label>Nomi degli altri ospiti (facoltativo)<input name="altri" maxlength="250"></label>
+<label>Note per la reception<textarea name="note" maxlength="500"></textarea></label>
+<button class="btn">Conferma prenotazione ↗</button></div>
+{% else %}<button class="btn">Verifica disponibilità <span>⟶</span></button>{% endif %}</form>
+{% if rooms %}<div id="receipt" tabindex="-1" hidden><h3>Prenotazione confermata</h3><p></p><label>Codice di prenotazione · Da conservare per eventuali annullamenti<input readonly></label><button type="button">Nuova prenotazione ↗</button></div>{% endif %}
+{% endmacro %}
+{% macro preview(x) %}<article {% if x.kind %}data-kind="{{x.kind}}" data-max="{{x.max}}"{% endif %}><a href="/{{x.path}}/">{{image(x.photos[0],x.title,false,'(max-width:760px) 100vw, 45vw')}}<h3>{{x.title}} ↗</h3></a>{% if x.area %}<small>{{x.area}} m² · {{x.guests}} ospiti · {{x.kind}}</small>{% endif %}<p>{{x.desc}}</p></article>{% endmacro %}
+{% macro agenda(events) %}<section class="wrap"><h2>Appuntamenti</h2>{% for event in events %}<article><time datetime="{{event.date}}">{{event.date}}</time><h3>{{event.title}}</h3><p>{{event.desc}}</p>{% if event.url %}<a href="{{event.url}}">Prenotazioni</a>{% endif %}</article>{% else %}<p class="agenda-empty"><span class="agenda-long">Al momento non ci sono date pubblicate per mostre, concerti o presentazioni.</span><span class="agenda-short">Nessuna data in programma.</span></p>{% endfor %}</section>{% endmacro %}

@@ -1,0 +1,13 @@
+{% from "bar.njk" import drinks,index %}
+<section class="wrap drinks" id="kiln-list">
+  <div class="section-head">
+    <div class="eyebrow">The Kiln</div>
+    <h2>Distillati e cocktail</h2>
+    <p>Una selezione dalle oltre trecento bottiglie del Kiln. Per le altre etichette, chiedete al banco.</p>
+  </div>
+  {{index(bar.kiln)}}
+  <p class="wine-key">Prezzi in dollari USA · Distillati da 45 ml · Cocktail a bicchiere</p>
+  {{drinks(bar.kiln)}}
+  <p class="menu-note">Il barman prepara anche cocktail fuori carta, secondo i vostri gusti.</p>
+  <a href="/ristorazione/coalbox/#coalbox-list">I sigari della Coalbox ↗</a>
+</section>

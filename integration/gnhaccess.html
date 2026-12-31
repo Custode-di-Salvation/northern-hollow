@@ -1,0 +1,15 @@
+<p id="gnhStatus">Grand Northern Hollow · Verifica della tessera in corso…</p>
+<script>
+(function(){
+function verify(){
+var key=String(window.location.hash).substring(1);
+var note=document.getElementById('gnhStatus');
+if(key.length!==52||/[^a-f0-9]/.test(key.slice(4))||key.substring(0,4)!=='gnh-'){note.textContent='Ingresso riservato. Tornate alla sala del Grand Northern Hollow.';return;}
+var id=typeof ff_mid==='undefined'?0:Number(ff_mid);
+if(!Number.isSafeInteger(id))id=0;
+note.textContent='Rientro al Grand Northern Hollow…';
+window.location.replace('http://127.0.0.1:1893/js/visit.html#'+key+'.'+id);
+}
+if(document.readyState==='complete')verify();else window.addEventListener('load',verify);
+})();
+</script>

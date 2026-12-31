@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>El Azar · Grand Northern Hollow</title>
+    <link rel="icon" href="/img/favicon.svg" />
+    <link rel="stylesheet" href="/css/hollow.css" />
+    <link rel="stylesheet" href="table.css" />
+    <script defer src="table.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/members/azar/">← <span>El Azar</span></a
+      ><a href="/" class="brand"
+        >Grand Northern Hollow<small>Private Members’ Portal</small></a
+      ><button id="refresh" aria-label="Aggiorna saldo">
+        ↻ <span>Aggiorna saldo</span>
+      </button>
+    </header>
+    <main>
+      <div class="mast">
+        <h1>El <em>Azar</em></h1>
+        <nav aria-label="Sale">
+          <button data-tab="cash" aria-current="page">Cassa</button
+          ><button data-tab="roulette">Roulette</button
+          ><button data-tab="blackjack">Blackjack</button
+          ><button data-tab="history">Movimenti</button>
+        </nav>
+      </div>
+      <div class="summary">
+        <div class="who">
+          <label for="guest">Ospite</label
+          ><select id="guest" aria-label="Ospite"></select
+          ><button id="add" aria-label="Aggiungi ospite">＋</button>
+        </div>
+        <div>
+          <small>Portafoglio di prova</small><strong id="wallet">—</strong>
+        </div>
+        <div>
+          <small>Fiches disponibili</small><strong id="balance">—</strong>
+        </div>
+      </div>
+      <div id="alert" role="alert"></div>
+      <div id="loading" role="status">Apertura della sala…</div>
+      <div id="tables" hidden>
+        <section id="cash" class="page">
+          <div class="cashbox">
+            <div class="still">
+              <img
+                src="/members/azar/photo/5/1280"
+                width="1280"
+                height="853"
+                alt="Fiches di ceramica e carte di El Azar"
+              />
+            </div>
+            <div class="counter">
+              <small>El Azar &nbsp; / &nbsp; Cassa privata</small>
+              <form id="join">
+                <h2>Il vostro conto</h2>
+                <p>A quale nome desiderate aprire il conto?</p>
+                <label
+                  >Nome e cognome<input
+                    id="name"
+                    autocomplete="off"
+                    minlength="2"
+                    maxlength="50"
+                    required
+                /></label>
+                <button class="primary">Apri il conto &nbsp; ⟶</button>
+                <button type="button" id="cancelJoin">Indietro</button>
+              </form>
+              <form id="change" hidden>
+                <h2>Cambio fiches</h2>
+                <div class="switch">
+                  <button type="button" id="buy" aria-pressed="true">
+                    Acquista</button
+                  ><button type="button" id="redeem" aria-pressed="false">
+                    Riscuoti
+                  </button>
+                </div>
+                <label
+                  ><span id="amountLabel">Dollari da cambiare</span
+                  ><input
+                    type="number"
+                    step="0.5"
+                    min="0.5"
+                    required
+                    id="amount"
+                    value="100"
+                    inputmode="decimal"
+                /></label>
+                <div class="quick">
+                  <button type="button">25</button
+                  ><button type="button">100</button
+                  ><button type="button">250</button
+                  ><button type="button">500</button
+                  ><button type="button">Tutto</button>
+                </div>
+                <p id="quote"></p>
+                <button class="primary" id="exchange">Acquista fiches</button>
+              </form>
+              <button id="refill" class="primary" hidden>
+                Rinnova credito di prova
+              </button>
+              <p id="confirmation" role="status"></p>
+              <div id="shortcuts">
+                <button data-go="roulette">Roulette ↗</button
+                ><button id="toBlackjack" data-go="blackjack">
+                  Blackjack ↗
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="notice">
+            Sala di prova · 1 dollaro virtuale = 1 fiche. Ogni ospite ha le
+            proprie fiches. Il credito di prova non ha valore monetario.
+          </p>
+        </section>
+        <section class="page" id="roulette" hidden>
+          <div class="sectionTitle">
+            <h2>Roulette europea</h2>
+            <button data-go="cash">Cassa ↗</button>
+          </div>
+          <div class="felt roulette">
+            <div class="machine">
+              <div class="rotor">
+                <canvas
+                  width="900"
+                  height="900"
+                  id="wheel"
+                  aria-label="Ruota europea a 37 scomparti"
+                ></canvas
+                ><i></i>
+              </div>
+              <div>
+                <div id="number" role="status">Fate il vostro gioco</div>
+                <div id="recent" aria-label="Ultimi numeri"></div>
+              </div>
+            </div>
+            <div class="layout">
+              <div id="grid" aria-label="Tappeto della roulette"></div>
+              <div id="outside"></div>
+            </div>
+          </div>
+          <div class="bank">
+            <div class="rack"></div>
+            <div><small>Puntata</small><output id="stake">0</output></div>
+            <button id="undo">Annulla</button><button id="clear">Pulisci</button
+            ><button id="repeat">Ripeti</button
+            ><button id="spin" class="primary">Gira</button>
+          </div>
+          <p class="advice">
+            Scegliete il valore della fiche, poi toccate il tappeto per puntare.
+            Potete puntare su più caselle.
+          </p>
+          <details>
+            <summary>Regole e pagamenti</summary>
+            <p>
+              Un solo zero. Il pieno paga 35 a 1, le colonne e le dozzine 2 a 1,
+              le chance semplici 1 a 1. Lo zero vince solo sullo zero. Il limite
+              complessivo per giro è di 1.000 fiches. Le puntate vengono
+              addebitate quando scegliete «Gira».
+            </p>
+          </details>
+        </section>
+        <section class="page" id="blackjack" hidden>
+          <div class="sectionTitle">
+            <h2>Blackjack</h2>
+            <button data-go="cash">Cassa ↗</button>
+          </div>
+          <div class="felt blackjack">
+            <small>Banco <span id="dealerScore"></span></small>
+            <div class="cards" id="dealer"></div>
+            <div id="bjResult" role="status">Blackjack paga 3 a 2</div>
+            <div class="cards" id="player"></div>
+            <small>La vostra mano <span id="playerScore"></span></small>
+          </div>
+          <div class="bank">
+            <div class="rack"></div>
+            <div><small>Puntata</small><output id="bjStake">0</output></div>
+            <button id="bjClear">Pulisci</button
+            ><button id="deal" class="primary">Distribuisci</button>
+            <button id="hit" class="primary">Carta</button
+            ><button id="stand" class="primary">Stai</button
+            ><button id="double">Raddoppia</button>
+          </div>
+          <p class="advice" id="bjAdvice"></p>
+          <details>
+            <summary>Regole del tavolo</summary>
+            <p>
+              Un mazzo di 52 carte, mescolato a ogni mano. L’asso vale 1 o 11.
+              Il banco sta su ogni 17. Una vittoria paga 1 a 1, un blackjack
+              naturale 3 a 2. In caso di parità recuperate la puntata. Con le
+              prime due carte potete raddoppiare e ricevere una sola carta,
+              entro il limite di 1.000 fiches. Questo tavolo non prevede
+              divisione o assicurazione.
+            </p>
+          </details>
+        </section>
+        <section id="history" class="page" hidden>
+          <div class="sectionTitle">
+            <h2>Movimenti</h2>
+            <button data-go="cash">Cassa ↗</button>
+          </div>
+          <p>
+            Ultime 50 operazioni del portafoglio di prova, inclusi i movimenti
+            dei singoli ospiti.
+          </p>
+          <div id="log"></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+--- a/worker.js
++++ b/worker.js
+@@ -1 +1,3 @@
++import azarPage from './azar.html'
++import {account as azarAccount} from './wallet-d1.mjs'
+ import shopPage from './shop.html'
+@@ -281,2 +283,25 @@
+  const url=new URL(req.url)
++ if(url.pathname==='/azar/'){
++ if(req.method!=='GET'||req.headers.get('Sec-Fetch-Dest')!=='iframe'||req.headers.get('Referer')!=='http://127.0.0.1:1893/')return new Response(null,{status:403})
++ return new Response(azarPage,{headers:{'Cache-Control':'no-store','Content-Type':'text/html;charset=utf-8','Referrer-Policy':'no-referrer','Content-Security-Policy':"frame-ancestors http://127.0.0.1:1893; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'"}})
++ }
++ if(url.pathname==='/azar/api'){
++ if(req.method!=='POST'||req.headers.get('Origin')!==url.origin||req.headers.get('Content-Type')!=='application/json')return json({error:'Accesso riservato.'},403)
++ try{
++ const raw=await req.text()
++ if(raw.length>32768)return json({error:'Richiesta troppo lunga.'},413)
++ const p=JSON.parse(raw),uid=p?.user
++ const q=(s,...a)=>DB.prepare(s).bind(...a)
++ const access=valid(uid)&&await accessFor(q,uid)
++ if(!access?.active)return json({error:'Portafoglio non disponibile.'},403)
++ const directory=await DB.prepare("SELECT body FROM official_data WHERE source='directory' AND checked>unixepoch()-93600").first()
++ if(!directory)return json({error:'Elenco degli ospiti non disponibile.'},403)
++ const names=(parseRoster(JSON.parse(directory.body)).get(uid)||[]).filter(g=>g.active).map(g=>g.name.trim().replace(/\s+/gu,' ').normalize('NFC'))
++ if(!names.length&&!access.staff)return json({error:'Nessun ospite registrato.'},403)
++ if(p.action==='join'&&!names.includes(p.name))return json({error:'Ospite non registrato.'},403)
++ const [status,data]=await azarAccount(DB,uid,p)
++ if(data.state)data.state.names=names
++ return json(data,status)
++ }catch{return json({error:'Cassa non disponibile. Aggiornate il saldo.'},503)}
++ }
+  if(url.pathname==='/vetrina'){

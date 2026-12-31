@@ -1,0 +1,16 @@
+<section class="hero" data-gallery="estate1,estate3,estate6,estate9" data-alt="La tenuta e il labirinto dall’alto|La terrazza d’ingresso|Il padiglione sopra la valle|I sentieri del labirinto">
+{{image('estate1','La tenuta e il labirinto dall’alto',true)}}
+<div class="headline" lang="en"><i class="maze"></i><h1>A place <em>apart.</em></h1><p>An Appalachian estate, reimagined.</p></div>
+<div class="bottom"><small>Tucker County, West Virginia &nbsp; · &nbsp; Est. 1893</small>{{arrows()}}</div>
+</section>
+{{booking()}}
+<section class="wrap intro"><div><small>The Estate &nbsp; / &nbsp; 1893 – 2027</small><h2>Una casa fra gli <em>Appalachi.</em></h2><p>Sopra un’ansa del Blackwater River, la casa di Cornelius Horne guarda la valle da oltre un secolo. A gennaio 2027 Isabel Beatriz de Silva y Mendoza ne riapre le porte, portando fra queste pareti in castagno la sua collezione d’arte.</p><a href="/storia/">Esplora la tenuta ↗</a></div>{{image('hallhall','La hall con travi in castagno',false,'52vw')}}{{image('estate5','Il giardino verso il padiglione',false,'35vw')}}</section>
+{% for path,name,title,photo,text in [
+['soggiorno','Stay','Dagli abbaini alla valle','roomblackwater2','Le capriate della Attic Room, il salotto della Blackwater Suite, la terrazza della Horne. Nove modi di abitare la casa.'],
+['ristorazione','Dine & Drink','A tavola, fino a sera','ember1','La cucina dell’Ember Dining Room, i cocktail di The Kiln e i sigari di The Coalbox. Sotto le volte della Rotonda, i vini di La Bodega.'],
+['benessere','Wellbeing','Acqua e pietra','spa1','Dalle prime bracciate nella piscina del 1912 al calore delle saune in cedro di Echowood Spa.'],
+['arte','Art & Culture','Dentro la collezione','gallery5','Ritratti, sculture e opere contemporanee accompagnano il percorso dalle sale della casa a The Gallery.']] %}
+<section class="split {{path}}">{{image(photo,title,false,'(max-width:760px) 100vw, 56vw')}}<div><small>{{name}}</small><h2>{{title}}</h2><p>{{text}}</p><a href="/{{path}}/">Scopri {{name}} ↗</a></div></section>
+{% endfor %}
+<section class="wrap pair"><h2 class="sr">Occasions & Experiences</h2>{% for x in hotel.pages %}{% if x.path=='eventi' or x.path=='concierge' %}{{preview(x)}}{% endif %}{% endfor %}</section>
+<section class="wrap"><small>Dalla tenuta</small><h2><a href="/journal/">Journal ↗</a></h2><div class="pair">{% for x in hotel.stories %}{{preview(x)}}{% endfor %}</div></section>{{agenda(hotel.events)}}
